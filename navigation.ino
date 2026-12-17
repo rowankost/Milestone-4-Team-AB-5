@@ -17,7 +17,7 @@ float normalizeAngleRad(float angle) {
   return angle;
 }
 
-// Rotate to face target_heading [rad] using rotateCCW() 
+// Rotate to face target_heading using rotateCCW() 
 void faceHeadingRad(float target_heading) {
   float turn_rad = normalizeAngleRad(target_heading - robot_pose.theta);
   int turn_deg = (int)round(turn_rad * 180.0f / PI);
