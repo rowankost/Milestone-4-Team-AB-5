@@ -36,8 +36,8 @@ Stepper stm(2048, 35, 31, 33, 29);
 // Initialize servo motor
 Servo svm;
 
-int find_nearest_edge();                                       //call nearest edge
-void returnToStart(float goal_x = 0.0f, float goal_y = 0.0f);  // call return to start
+int find_nearest_edge();                                       // Call nearest edge
+void returnToStart(float goal_x = 0.0f, float goal_y = 0.0f);  // Call return to start
 
 int main() {
   init();
