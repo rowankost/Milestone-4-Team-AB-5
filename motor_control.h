@@ -4,7 +4,7 @@
 *  @author Matthew Ford
 *  @version 2026
 */
-
+#include <Encoder.h>
 // Define robot pose struct
 struct RobotPose {
   float x;      // X position [cm]
@@ -17,8 +17,8 @@ struct RobotPose {
 RobotPose robot_pose = {0, 0, 0, 0};  // Initialize to origin
 
 // Define constants used for dead reckoning
-const float TICKS_PER_CM = 65.0;  // Number of encoder ticks per centimeter of travel
-const float TRACK_WIDTH = 15.0;    // Distance between wheels [cm]
+const float TICKS_PER_CM = 64.96;  // Number of encoder ticks per centimeter of travel
+const float TRACK_WIDTH = 16.0;    // Distance between wheels [cm]
 
 // Define motor control pins
 #define RMOTOR 0
@@ -27,9 +27,9 @@ const float TRACK_WIDTH = 15.0;    // Distance between wheels [cm]
 #define RMOTOR_SPD 10
 
 #define LMOTOR 1
-#define LMOTOR_DIR_A 5
-#define LMOTOR_DIR_B 6
-#define LMOTOR_SPD 7
+#define LMOTOR_DIR_A 6
+#define LMOTOR_DIR_B 7
+#define LMOTOR_SPD 5
 
 // Define PID options
 #define PID_INT 20       // PID update interval [ms]
@@ -37,9 +37,9 @@ const float TRACK_WIDTH = 15.0;    // Distance between wheels [cm]
 
 /* Global variables for PID motor control. You will need to tune these
 *  parameters for your own robot. */
-const float K_P = 0.00;    // Proportional gain
-const float K_I = 0.000;  // Integral gain
-const float K_D = 0.0;    // Derivative gain (damping)
+const float K_P = 0.50;    // Proportional gain
+const float K_I = 0.0027;  // Integral gain
+const float K_D = 0.5;    // Derivative gain (damping)
 const long max_err_i = 255 / K_I;
 
 long last_enc_l = 0;  // Last encoder position [steps]
@@ -52,8 +52,8 @@ long last_speed_l = 0;  // Previous measured speed [steps/sec]
 long last_speed_r = 0;
 
 // Attach encoders
-Encoder enc_l(19, 18);  // Change pin numbers to match your own circuit
-Encoder enc_r(21, 20);
+Encoder enc_r(19, 18);  // Change pin numbers to match your own circuit
+Encoder enc_l(3, 2);
 
 // Initialize motors
 void initMotors() {
@@ -178,7 +178,7 @@ void updatePID(long speed_l, long speed_r, bool report) {
     // Set motor speeds
     motorOn(LMOTOR, u_l);
     motorOn(RMOTOR, u_r);
-
+    /*
     // Report values to Serial Monitor
     if (report && (curr_time - last_pid_rep_time) > PID_REP_INT) {
       Serial.print("time:");
@@ -199,6 +199,6 @@ void updatePID(long speed_l, long speed_r, bool report) {
       Serial.println(robot_pose.theta);
 
       last_pid_rep_time = curr_time;
-    }
+    }*/
   }
 }
