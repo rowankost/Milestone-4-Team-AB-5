@@ -22,3 +22,5 @@ lower_and_flip_block_twice() (from object_manipulation.ino) opens and closes the
 Moving to the Next Block and Returning Home:
 A for loop (for (int i = 0; i < 2; i++)) in main() repeats the search, drive, grab, exit, and flip steps for the next block.
 returnToStart() (from navigation.ino) calculates the distance and angle back to (0, 0) from robot_pose, turns with faceHeadingRad(target_heading), and calls driveDistance((int)round(dist)) to head back.
+
+<img width="806" height="1051" alt="milestone_4_flowchart" src="https://github.com/user-attachments/assets/57a7d11b-a76c-4ab3-9d89-3ae534b75651" />
